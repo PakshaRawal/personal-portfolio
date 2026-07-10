@@ -1,0 +1,18 @@
+[
+  {
+    "category": "Languages",
+    "items": ["Python", "JavaScript", "SQL", "HTML5", "CSS3","c","QBASIC","PHP","JAVA"]
+  },
+  {
+    "category": "Frameworks & Libraries",
+    "items": ["Flask", "Django"]
+  },
+  {
+    "category": "Tools & Platforms",
+    "items": ["Git",  "PostgreSQL"]
+  },
+  {
+    "category": "Other",
+    "items": ["REST API design", "Testing", "Agile/Scrum"]
+  }
+]

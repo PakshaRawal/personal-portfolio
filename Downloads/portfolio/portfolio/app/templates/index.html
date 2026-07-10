@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ===================== HERO / ABOUT ===================== -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Hi, my name is</p>
+      <h1>{{ profile.name }}</h1>
+      <h2 class="hero-subtitle">{{ profile.title }}</h2>
+      <p class="hero-tagline">{{ profile.tagline }}</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- Replace app/static/images/profile.jpg with your own photo -->
+      <img src="{{ url_for('static', filename='images/' + profile.profile_image) }}"
+           alt="Portrait of {{ profile.name }}"
+           width="360" height="360" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT / BIO ===================== -->
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section-title"><span>01.</span> About Me</h2>
+    <div class="about-grid">
+      <p class="about-bio">{{ profile.bio }}</p>
+      <div class="about-meta">
+        <p><strong>Location:</strong> {{ profile.location }}</p>
+        <p><strong>Email:</strong> <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+        <a href="{{ url_for('main.resume') }}" class="btn btn-outline">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="section section-alt" id="projects">
+  <div class="container">
+    <h2 class="section-title"><span>02.</span> Projects</h2>
+    <div class="projects-grid">
+      {% for project in projects %}
+      <article class="project-card">
+        <div class="project-image">
+          <!-- Add project screenshots to app/static/images/projects/ -->
+          <img src="{{ url_for('static', filename='images/projects/' + project.image) }}"
+               alt="Screenshot of {{ project.title }}" loading="lazy" width="400" height="240">
+        </div>
+        <div class="project-body">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <ul class="tag-list">
+            {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+          </ul>
+          <div class="project-links">
+            {% if project.live_url %}
+              <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live Demo &rarr;</a>
+            {% endif %}
+            {% if project.source_url %}
+              <a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="section" id="skills">
+  <div class="container">
+    <h2 class="section-title"><span>03.</span> Skills</h2>
+    <div class="skills-grid">
+      {% for group in skills %}
+      <div class="skill-group">
+        <h3>{{ group.category }}</h3>
+        <ul>
+          {% for item in group['items'] %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <h2 class="section-title"><span>04.</span> Experience</h2>
+    <div class="timeline">
+      {% for job in experience %}
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <h3>{{ job.role }} <span class="timeline-company">@ {{ job.company }}</span></h3>
+          <p class="timeline-date">{{ job.start_date }} &ndash; {{ job.end_date }} &middot; {{ job.location }}</p>
+        </div>
+        <ul>
+          {% for point in job.description %}<li>{{ point }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title sub-heading">Education</h2>
+    <div class="timeline">
+      {% for edu in education %}
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <h3>{{ edu.degree }} <span class="timeline-company">@ {{ edu.institution }}</span></h3>
+          <p class="timeline-date">{{ edu.start_date }} &ndash; {{ edu.end_date }} &middot; {{ edu.location }}</p>
+        </div>
+        {% if edu.description %}<p>{{ edu.description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <h2 class="section-title"><span>05.</span> Testimonials</h2>
+    <div class="testimonials-grid">
+      {% for t in testimonials %}
+      <blockquote class="testimonial-card">
+        <p>&ldquo;{{ t.quote }}&rdquo;</p>
+        <footer>&mdash; <strong>{{ t.author }}</strong>, {{ t.role }}</footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <h2 class="section-title"><span>06.</span> Get In Touch</h2>
+    <p class="contact-intro">Have a project in mind or just want to say hi? Fill out the form below.</p>
+
+    <form id="contactForm" class="contact-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ form.csrf_token._value() }}">
+
+      <!-- Honeypot field — hidden from real users via CSS, catches simple bots -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="company_website">Company Website</label>
+        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required minlength="2" maxlength="100">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required maxlength="150">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" maxlength="150">
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required minlength="10" maxlength="5000"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="contactSubmit">Send Message</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+
+    <p>&copy; <span id="year"></span> Paksha Rawal. Made with ❤️ by Paksha Rawal.</p>
+
+    <div class="footer-socials">
+      {% if profile and profile.social_links.github %}
+      <a href="{{ profile.social_links.github }}" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      {% endif %}
+
+      {% if profile and profile.social_links.linkedin %}
+      <a href="{{ profile.social_links.linkedin }}" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      {% endif %}
+
+      {% if profile and profile.social_links.youtube %}
+      <a href="{{ profile.social_links.youtube }}" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+      {% endif %}
+
+      {% if profile and profile.social_links.instagram %}
+      <a href="{{ profile.social_links.instagram }}" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      {% endif %}
+
+      {% if profile and profile.social_links.facebook %}
+      <a href="{{ profile.social_links.facebook }}" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-facebook"></i> Facebook
+      </a>
+      {% endif %}
+
+      {% if profile and profile.social_links.whatsapp %}
+      <a href="{{ profile.social_links.whatsapp }}" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</footer>

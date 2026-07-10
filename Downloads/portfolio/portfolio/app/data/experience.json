@@ -1,0 +1,40 @@
+[
+  {
+    "role": "Ass.Teacher",
+    "company": "Chaintanya Pathashala",
+    "location": "Dhangadhi, Nepal",
+    "start_date": "Jan 2024",
+    "end_date": "jun 28",
+    "description": [
+      "Assisted in teaching computer science concepts, including programming fundamentals, MS Office, and database management to secondary-level students.",
+      "Conducted practical lab sessions, guided students through hands-on exercises, and provided one-on-one academic support to improve learning outcomes.",
+      "Prepared lesson materials, evaluated assignments and practical projects, and collaborated with senior teachers to deliver an engaging learning experience."
+    ]
+  },
+  {
+    "role": "Secondary level Math Teacher",
+    "company": "Brightway Public School",
+    "location": "Dhangadhi, Nepal",
+    "start_date": "feb 2022",
+    "end_date": "march 2024",
+    "description": [
+      "Taught secondary-level mathematics using student-centered and problem-solving teaching approaches.",
+      "Prepared lesson plans, assignments, and assessments to strengthen students' analytical and critical thinking skills.",
+      "Monitored student progress, provided personalized academic support, and fostered an engaging classroom environment."
+
+    ]
+  },
+  {
+    "role": "Internship on Python with Django and Data Science",
+    "company": "Cloud Nepal Web PVT.Ltd",
+    "location": "Kathmandu, Nepal",
+    "start_date": "April 10, 2025",
+    "end_date": "Dec  25,2026",
+    "description": [
+      "Developed web applications using Python and Django while following industry best practices for clean, maintainable code.",
+      "Designed and managed databases, built REST APIs, and implemented backend features for real-world projects.",
+      "Performed data analysis and visualization using Python libraries to generate actionable insights and support data-driven decision-making."
+
+    ]
+  }
+]

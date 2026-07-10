@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===== SEO: edit these for your own name/role/description ===== -->
+  <title>{{ profile.name }} — {{ profile.title }}</title>
+  <meta name="description" content="{{ profile.tagline }}">
+  <meta name="author" content="{{ profile.name }}">
+  <meta name="keywords" content="{{ profile.name }}, {{ profile.title }}, portfolio, developer">
+
+  <!-- Open Graph / social preview tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ profile.name }} — {{ profile.title }}">
+  <meta property="og:description" content="{{ profile.tagline }}">
+  <meta property="og:image" content="{{ url_for('static', filename='images/' + profile.profile_image, _external=True) }}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ profile.name }} — {{ profile.title }}">
+  <meta name="twitter:description" content="{{ profile.tagline }}">
+
+  <!-- favicon: replace with your own at app/static/images/favicon.png -->
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include "partials/nav.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

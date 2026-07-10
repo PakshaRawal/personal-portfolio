@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Stock-Management-System",
+    "description": "Designed and developed a Stock Management System to efficiently manage products, inventory, suppliers, and sales data.",
+    "image": "project1.jpg",
+    "tags": ["Python", "Flask", "PostgreSQL"],
+    "live_url": "https://www.paksharawal.com.np",
+    "source_url": "https://github.com/PakshaRawal/Stock-management-system",
+    "featured": true
+  },
+  {
+    "title": "Sales-Analysis-Dashboard",
+    "description": "Developed a Django-powered Sales Analysis Dashboard featuring data visualization, KPI tracking, and actionable business insights.",
+    "image": "project2.jpg",
+    "tags": ["streamlit", "pandas", "Python"],
+    "live_url": "https://www.paksharawal.com.np",
+    "source_url": "https://github.com/PakshaRawal/sales-analysis-dashboard",
+    "featured": true
+  },
+  {
+    "title": "Ecom App",
+    "description": "Designed and developed an E-Commerce platform featuring product catalog management, user authentication, shopping cart, and checkout functionality.",
+    "image": "project3.jpeg",
+    "tags": ["Django", "python", "mysql"],
+    "live_url": "",
+    "source_url": "https://github.com/PakshaRawal/EcomApp",
+    "featured": true
+  }
+]
